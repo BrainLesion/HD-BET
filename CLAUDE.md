@@ -1,14 +1,15 @@
 # HD-BET
 
-Python package `brainles_hd_bet` (Poetry, PyPI name `brainles_hd_bet`). It wraps the HD-BET brain extraction network (Isensee et al., Hum Brain Mapp 2019) with an easy-to-use Python API: `from brainles_hd_bet import run_hd_bet` (see `test.py`).
+Python package `brainles_hd_bet` (Poetry). It wraps the HD-BET brain extraction network (Isensee et al., Hum Brain Mapp 2019) with an easy-to-use Python API: `from brainles_hd_bet import run_hd_bet`.
 
 ## Layout
-- `brainles_hd_bet/`: package code, the model weights are in `brainles_hd_bet/model_weights/`.
-- `test.py`: small usage example, there is no test suite yet.
+- `brainles_hd_bet/`: package code: `run.py` (`run_hd_bet`), `hd_bet.py` (command line `hd-bet`), `predict_case.py`, `data_loading.py`, `network_architecture.py`, `config.py`, `utils.py`.
+- `brainles_hd_bet/model_weights/`: five binary model files (`0.model` to `4.model`), excluded from the PyPI package in `pyproject.toml`. Do not try to read them, and point out every change to them.
+- `test.py`: contains only the import `from brainles_hd_bet import run_hd_bet`, there is no test suite yet.
 
 ## Commands
 ```bash
-poetry install --with dev
+poetry install
 poetry run pytest   # no tests exist yet, new behavior should come with one
 ```
 Python >= 3.8 is declared in `pyproject.toml`. Releases are built by the release workflow, the version comes from git tags (poetry-dynamic-versioning), so never edit a version number.
@@ -17,6 +18,6 @@ Python >= 3.8 is declared in `pyproject.toml`. Releases are built by the release
 
 - This repository is public, so everything you write here is public. Never quote patient data, credentials or private information about people.
 - Claude only reviews and answers in this repository, it does not push to branches.
-- Report problems that a change introduces and that you checked, with the file and line. Do not comment on formatting: it is done automatically by black (a maintainer comments `/format` on the pull request).
+- Report problems that a change introduces and that you checked, with the file and line. Do not comment on formatting: the lint workflow checks it with black, and a separate autoformat workflow fixes it. Never write a slash command (a word that starts with `/`) in a comment, because comments can trigger that workflow.
 - Check the numerics of image code: array axes and orientation, voxel spacing, dtype and value range, and whether label maps stay integer-valued.
-- Check that a change keeps the public API and the documented behavior (README, `docs/`) consistent, and that new behavior has a test.
+- Check that a change keeps the public API and the documented behavior (README and the Sphinx documentation in `docs/source`, where the repository has one) consistent, and that new behavior has a test.

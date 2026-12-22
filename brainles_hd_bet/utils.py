@@ -40,6 +40,17 @@ def maybe_download_parameters(fold=0, force_overwrite=False):
             f.write(data)
 
 
+def load_params(path):
+    """
+    Loads a parameter file (state dict) onto the CPU.
+    The pretrained parameters are legacy-format pickles, which torch >= 2.16 refuses to load with the default
+    weights_only=True. They come from the project's own Zenodo record, so weights_only=False is used.
+    """
+    return torch.load(
+        path, map_location=lambda storage, loc: storage, weights_only=False
+    )
+
+
 def init_weights(module):
     if isinstance(module, nn.Conv3d):
         module.weight = nn.init.kaiming_normal(module.weight, a=1e-2)

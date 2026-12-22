@@ -38,7 +38,7 @@ exclude = ["brainles_hd_bet/model_weights"] # Exclude the model_weights folder
 
 python = ">=3.8"
 numpy = ">=1.24.0"
-torch = ">=0.4.1"
+torch = ">=1.13"
 scikit-image = ">=0.21.0"
 SimpleITK = ">=2.2.1"
 

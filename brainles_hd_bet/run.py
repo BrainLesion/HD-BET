@@ -10,6 +10,7 @@ from brainles_hd_bet.predict_case import predict_case_3D_net
 from brainles_hd_bet.utils import (
     SetNetworkToVal,
     get_params_fname,
+    load_params,
     maybe_download_parameters,
     postprocess_prediction,
 )
@@ -100,7 +101,7 @@ def run_hd_bet(
 
     params = []
     for p in list_of_param_files:
-        params.append(torch.load(p, map_location=lambda storage, loc: storage))
+        params.append(load_params(p))
 
     for in_fname, out_fname in zip(mri_fnames, output_fnames):
         mask_fname = out_fname[:-7] + "_mask.nii.gz"

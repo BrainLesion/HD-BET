@@ -1,6 +1,6 @@
 import numpy as np
 import torch
-from brainles_hd_bet.utils import SetNetworkToVal, softmax_helper
+from brainles_hd_bet.utils import SetNetworkToVal, load_params, softmax_helper
 from abc import abstractmethod
 from brainles_hd_bet.network_architecture import Network
 
@@ -94,11 +94,7 @@ class HD_BET_Config(BaseConfig):
         )
 
         if pretrained_weights is not None:
-            net.load_state_dict(
-                torch.load(
-                    pretrained_weights, map_location=lambda storage, loc: storage
-                )
-            )
+            net.load_state_dict(load_params(pretrained_weights))
 
         if train:
             net.train(True)
